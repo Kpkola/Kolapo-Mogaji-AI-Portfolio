@@ -1,0 +1,323 @@
+#usda 1.0
+(
+    "ITAI 4371 Capstone - Conveyor Inspection Station digital twin asset. Kolapo Mogaji, Houston City College (HCC), Fall 2026. Units: meters, Z-up, X = belt travel direction."
+    defaultPrim = "ConveyorInspectionCell"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "ConveyorInspectionCell" (
+    kind = "assembly"
+)
+{
+    custom float twin:arrivalMeanInterarrival_s = 12
+    custom int twin:beltCapacityBoxes = 6
+    custom float2 twin:serviceFaultUniform_s = (12, 15)
+    custom float2 twin:serviceNormalUniform_s = (8, 10)
+
+    def Xform "Conveyor_2m" (
+        kind = "component"
+    )
+    {
+        custom string semantic:class = "conveyor"
+        custom string semantic:twinRole = "physical_asset.queue"
+
+        def Cube "Belt_Surface"
+        {
+            custom float3 dimensions_m = (2, 0.5, 0.04)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.12, 0.12, 0.12)]
+            custom string semantic:class = "conveyor_belt"
+            custom string semantic:twinRole = "queue_medium"
+            double size = 1
+            float3 xformOp:scale = (2, 0.5, 0.04)
+            double3 xformOp:translate = (1, 0, 0.83)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "SideRail_Left"
+        {
+            custom float3 dimensions_m = (2, 0.05, 0.06)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            custom string semantic:class = "frame_rail"
+            custom string semantic:twinRole = "structure"
+            double size = 1
+            float3 xformOp:scale = (2, 0.05, 0.06)
+            double3 xformOp:translate = (1, 0.275, 0.82)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "SideRail_Right"
+        {
+            custom float3 dimensions_m = (2, 0.05, 0.06)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            custom string semantic:class = "frame_rail"
+            custom string semantic:twinRole = "structure"
+            double size = 1
+            float3 xformOp:scale = (2, 0.05, 0.06)
+            double3 xformOp:translate = (1, -0.275, 0.82)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Leg_01"
+        {
+            custom float3 dimensions_m = (0.05, 0.05, 0.79)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            custom string semantic:class = "frame_leg"
+            custom string semantic:twinRole = "structure"
+            double size = 1
+            float3 xformOp:scale = (0.05, 0.05, 0.79)
+            double3 xformOp:translate = (0.05, 0.25, 0.395)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Leg_02"
+        {
+            custom float3 dimensions_m = (0.05, 0.05, 0.79)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            custom string semantic:class = "frame_leg"
+            custom string semantic:twinRole = "structure"
+            double size = 1
+            float3 xformOp:scale = (0.05, 0.05, 0.79)
+            double3 xformOp:translate = (0.05, -0.25, 0.395)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Leg_03"
+        {
+            custom float3 dimensions_m = (0.05, 0.05, 0.79)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            custom string semantic:class = "frame_leg"
+            custom string semantic:twinRole = "structure"
+            double size = 1
+            float3 xformOp:scale = (0.05, 0.05, 0.79)
+            double3 xformOp:translate = (1.95, 0.25, 0.395)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Leg_04"
+        {
+            custom float3 dimensions_m = (0.05, 0.05, 0.79)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            custom string semantic:class = "frame_leg"
+            custom string semantic:twinRole = "structure"
+            double size = 1
+            float3 xformOp:scale = (0.05, 0.05, 0.79)
+            double3 xformOp:translate = (1.95, -0.25, 0.395)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cylinder "Roller_Drive_Infeed"
+        {
+            uniform token axis = "Y"
+            float3[] extent = [(-0.04, -0.25, -0.04), (0.04, 0.25, 0.04)]
+            double height = 0.5
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            double radius = 0.04
+            custom string semantic:class = "roller"
+            custom string semantic:twinRole = "structure"
+            double3 xformOp:translate = (0, 0, 0.8099999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cylinder "Roller_Idler_Outfeed"
+        {
+            uniform token axis = "Y"
+            float3[] extent = [(-0.04, -0.25, -0.04), (0.04, 0.25, 0.04)]
+            double height = 0.5
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            double radius = 0.04
+            custom string semantic:class = "roller"
+            custom string semantic:twinRole = "structure"
+            double3 xformOp:translate = (2, 0, 0.8099999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate"]
+        }
+
+        def Cube "QueueSensor_PhotoEye_Infeed"
+        {
+            custom float3 dimensions_m = (0.03, 0.03, 0.05)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.85, 0.2, 0.2)]
+            custom string semantic:class = "photo_eye"
+            custom string semantic:twinRole = "sensor"
+            double size = 1
+            float3 xformOp:scale = (0.03, 0.03, 0.05)
+            double3 xformOp:translate = (0.05, 0.3, 0.9099999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Xform "InspectionStation" (
+        kind = "component"
+    )
+    {
+        custom string semantic:class = "inspection_station"
+        custom string semantic:twinRole = "physical_asset.service"
+
+        def Cube "BracketPost_Left"
+        {
+            custom float3 dimensions_m = (0.04, 0.04, 0.6)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            custom string semantic:class = "camera_bracket"
+            custom string semantic:twinRole = "structure"
+            double size = 1
+            float3 xformOp:scale = (0.04, 0.04, 0.6)
+            double3 xformOp:translate = (1.85, 0.3, 1.15)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "BracketPost_Right"
+        {
+            custom float3 dimensions_m = (0.04, 0.04, 0.6)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            custom string semantic:class = "camera_bracket"
+            custom string semantic:twinRole = "structure"
+            double size = 1
+            float3 xformOp:scale = (0.04, 0.04, 0.6)
+            double3 xformOp:translate = (1.85, -0.3, 1.15)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Bracket_Crossbar"
+        {
+            custom float3 dimensions_m = (0.04, 0.64, 0.04)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.55, 0.57, 0.6)]
+            custom string semantic:class = "camera_bracket"
+            custom string semantic:twinRole = "structure"
+            double size = 1
+            float3 xformOp:scale = (0.04, 0.64, 0.04)
+            double3 xformOp:translate = (1.85, 0, 1.47)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Camera_Inspection_01"
+        {
+            custom float3 dimensions_m = (0.1, 0.08, 0.08)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.1, 0.35, 0.8)]
+            custom string semantic:class = "vision_camera"
+            custom string semantic:twinRole = "sensor"
+            custom string[] sensor:telemetry = ["inspection_cycle_time_s", "pass_fail", "calibration_drift_score", "timestamp_utc"]
+            custom string sensor:type = "area_scan_camera"
+            double size = 1
+            float3 xformOp:scale = (0.1, 0.08, 0.08)
+            double3 xformOp:translate = (1.85, 0, 1.4100000000000001)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "InspectionZone_Marker"
+        {
+            custom float3 dimensions_m = (0.3, 0.5, 0.002)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.9, 0.75, 0.1)]
+            custom string semantic:class = "zone_marker"
+            custom string semantic:twinRole = "service_point"
+            double size = 1
+            float3 xformOp:scale = (0.3, 0.5, 0.002)
+            double3 xformOp:translate = (1.85, 0, 0.851)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+
+    def Xform "Boxes" (
+        kind = "group"
+    )
+    {
+        custom string semantic:class = "product"
+        custom string semantic:twinRole = "entity"
+
+        def Cube "Box_Standard_Slot01"
+        {
+            custom float3 dimensions_m = (0.3, 0.2, 0.15)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.72, 0.55, 0.33)]
+            custom int queue:slot = 1
+            custom string semantic:class = "carton_box"
+            custom string semantic:twinRole = "entity.waiting"
+            double size = 1
+            float3 xformOp:scale = (0.3, 0.2, 0.15)
+            double3 xformOp:translate = (0.15, 0, 0.9249999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Box_Standard_Slot02"
+        {
+            custom float3 dimensions_m = (0.3, 0.2, 0.15)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.72, 0.55, 0.33)]
+            custom int queue:slot = 2
+            custom string semantic:class = "carton_box"
+            custom string semantic:twinRole = "entity.waiting"
+            double size = 1
+            float3 xformOp:scale = (0.3, 0.2, 0.15)
+            double3 xformOp:translate = (0.49, 0, 0.9249999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Box_Standard_Slot03"
+        {
+            custom float3 dimensions_m = (0.3, 0.2, 0.15)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.72, 0.55, 0.33)]
+            custom int queue:slot = 3
+            custom string semantic:class = "carton_box"
+            custom string semantic:twinRole = "entity.waiting"
+            double size = 1
+            float3 xformOp:scale = (0.3, 0.2, 0.15)
+            double3 xformOp:translate = (0.83, 0, 0.9249999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Box_Standard_Slot04"
+        {
+            custom float3 dimensions_m = (0.3, 0.2, 0.15)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.72, 0.55, 0.33)]
+            custom int queue:slot = 4
+            custom string semantic:class = "carton_box"
+            custom string semantic:twinRole = "entity.waiting"
+            double size = 1
+            float3 xformOp:scale = (0.3, 0.2, 0.15)
+            double3 xformOp:translate = (1.17, 0, 0.9249999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Box_Standard_Slot05"
+        {
+            custom float3 dimensions_m = (0.3, 0.2, 0.15)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.72, 0.55, 0.33)]
+            custom int queue:slot = 5
+            custom string semantic:class = "carton_box"
+            custom string semantic:twinRole = "entity.waiting"
+            double size = 1
+            float3 xformOp:scale = (0.3, 0.2, 0.15)
+            double3 xformOp:translate = (1.5099999999999998, 0, 0.9249999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+
+        def Cube "Box_Standard_Slot06"
+        {
+            custom float3 dimensions_m = (0.3, 0.2, 0.15)
+            float3[] extent = [(-0.5, -0.5, -0.5), (0.5, 0.5, 0.5)]
+            color3f[] primvars:displayColor = [(0.72, 0.55, 0.33)]
+            custom int queue:slot = 6
+            custom string semantic:class = "carton_box"
+            custom string semantic:twinRole = "entity.in_inspection"
+            double size = 1
+            float3 xformOp:scale = (0.3, 0.2, 0.15)
+            double3 xformOp:translate = (1.8499999999999996, 0, 0.9249999999999999)
+            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:scale"]
+        }
+    }
+}
+
