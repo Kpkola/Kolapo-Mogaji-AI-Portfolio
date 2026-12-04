@@ -1,0 +1,94 @@
+{
+  "Normal": {
+    "service_uniform_s": [
+      8.0,
+      10.0
+    ],
+    "mean_service_s": 9.0,
+    "offered_load_rho": 0.75,
+    "station_capacity_per_hr": 400.0,
+    "pk_theory_wq_s": 13.555555555555554,
+    "pk_theory_lq": 1.1296296296296293,
+    "littles_law_lq_from_sim_wq": 1.1387535756764438,
+    "expected_backlog_growth_per_hr": 0.0,
+    "pct_reps_exceeding_6": 66.0,
+    "first_over_6_min_median": 15.452761253520809,
+    "first_over_6_min_p10": 3.2518476318537126,
+    "first_over_6_min_p90": 37.68532160500549,
+    "first_over_6_min_earliest": 0.46711510377867,
+    "throughput_per_hr": {
+      "mean": 298.36,
+      "ci95": 3.620462454447588
+    },
+    "utilization": {
+      "mean": 0.7470502756536682,
+      "ci95": 0.009101841951607358
+    },
+    "avg_queue_len": {
+      "mean": 1.1593608284634238,
+      "ci95": 0.11793198684791936
+    },
+    "avg_wait_s": {
+      "mean": 13.665042908117325,
+      "ci95": 1.181277558882899
+    },
+    "max_queue_len": {
+      "mean": 7.83,
+      "ci95": 0.529858921966856
+    },
+    "end_queue_len": {
+      "mean": 0.94,
+      "ci95": 0.2817395723900089
+    },
+    "minutes_above_6": {
+      "mean": 1.27216038364902,
+      "ci95": 0.5302209322089664
+    }
+  },
+  "Fault (camera +50%)": {
+    "service_uniform_s": [
+      12.0,
+      15.0
+    ],
+    "mean_service_s": 13.5,
+    "offered_load_rho": 1.125,
+    "station_capacity_per_hr": 266.6666666666667,
+    "pk_theory_wq_s": Infinity,
+    "pk_theory_lq": null,
+    "littles_law_lq_from_sim_wq": 19.938764392735834,
+    "expected_backlog_growth_per_hr": 33.333333333333314,
+    "pct_reps_exceeding_6": 100.0,
+    "first_over_6_min_median": 5.350240169697782,
+    "first_over_6_min_p10": 1.7370636865117814,
+    "first_over_6_min_p90": 15.227539007487712,
+    "first_over_6_min_earliest": 0.6638531054021334,
+    "throughput_per_hr": {
+      "mean": 261.92,
+      "ci95": 0.8495822914321787
+    },
+    "utilization": {
+      "mean": 0.9846716046163747,
+      "ci95": 0.0030951706426007824
+    },
+    "avg_queue_len": {
+      "mean": 20.24912990038096,
+      "ci95": 1.7671674741522576
+    },
+    "avg_wait_s": {
+      "mean": 239.26517271283004,
+      "ci95": 18.614157974087345
+    },
+    "max_queue_len": {
+      "mean": 41.27,
+      "ci95": 3.1411409395628813
+    },
+    "end_queue_len": {
+      "mean": 36.39,
+      "ci95": 3.5808614361453204
+    },
+    "minutes_above_6": {
+      "mean": 47.5355002180667,
+      "ci95": 1.6468888315970798
+    }
+  }
+}
